@@ -6,20 +6,17 @@
 - [x] The first explicit question is in s02, before the title and before 0:15: “When the room goes quiet, what do you hear, if anything?”
 - [x] Voice frames the auditory-pathway mechanism as a leading theory, not a settled explanation.
 - [x] Single red light is a visual metaphor and is never evidence that every listener perceives a tone.
-- [x] Add a hosted-runner acceptance check that enforces exactly 40 shots / 180s, measured TTS and mixed speech ratios ≤0.40, and ≥30% wordless shots; it writes `build/acceptance.json` for the artifact.
-- [ ] Confirm the Actions acceptance report passes with the measured synthesis and final mix.
+- [x] Hosted acceptance checker enforces exactly 40 shots / 180s, measured TTS and mixed speech ratios ≤0.40, and ≥30% wordless shots; it writes `build/acceptance.json`.
+- [x] Actions run 46239194610 passed the measured acceptance check; 31/40 shots are wordless (77.5%). Exact TTS and mix ratios are in the artifact report.
 
-## Current local inspection
+## Contact-sheet / local inspection
 - [x] Project Gates 1, 3, and 4 pass locally with zero warnings.
 - [x] All 40 scene modules and the shared drawing library pass `node --check`.
-- [x] Contact-sheet structural inspection reports no flags; human review recorded in `sheet-notes.md`.
-- [x] Full-frame room still confirms left listener / right window / desk recorder, restrained dark palette, and one red point.
-- [ ] Local MP4, audio mix, captions, and frame decode have not run: this workspace does not have FFmpeg or the Python render dependencies installed.
+- [x] Contact-sheet structural inspection reports no flags; human contact-sheet review is recorded in `sheet-notes.md`.
+- [x] Full-frame stills confirm s02 opening, s08 single-red room frame, and s40 reaching gesture / extinguished recorder light.
 
 ## Hosted Actions acceptance
-- [ ] Confirm Gate 2 measured speech ratio and wordless-shot percentage meet the brief.
-- [ ] Review subtitles against the TTS wavs and shot timeline; confirm no voice overlaps a visual cut or the 180-second endpoint.
-- [ ] Listen to the complete mix on headphones and a normal speaker. Check narration intelligibility, quiet-room texture, no clipped peaks, and smooth fades.
-- [ ] Watch the 30-second preview for blink/breath/audio timing and any visual pop.
-- [ ] Confirm final MP4 is 1920×1080, 24fps, 180s; inspect QA frame report and overview for black gaps, corrupt frames, cadence, and safe margins.
-- [ ] Human sign-off required before any publishing; workflow uploads a private-to-the-run artifact only and never publishes.
+- [x] Gate 2 synthesis and Gate 3 storyboard validation passed; the exact speech/wordless limits also pass `build/acceptance.json`.
+- [x] GitHub-hosted `ubuntu-latest` runner rendered the delivery MP4, generated subtitles/thumbnail, decoded the full film with `qa.py`, and passed Gate 5.
+- [ ] Review the MP4, hosted preview, audio, SRT/VTT, `qa/report.json`, and overview from the 14-day artifact; verify narration timing, mix, cadence, contrast, and warnings.
+- [ ] Human rubric and sign-off before any publishing. Workflow uploads an artifact only and never publishes.
