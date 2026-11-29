@@ -1,0 +1,14 @@
+{
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "dur": 8.0,
+      "in": "fadeBlack",
+      "location": "study",
+      "summary": "Style study — lone figure with a mug by a dusk-lit window.",
+      "hold": true,
+      "ambience": { "kind": "room", "gain": -30 }
+    }
+  ]
+}

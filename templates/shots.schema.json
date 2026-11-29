@@ -1,0 +1,25 @@
+{
+  "$comment": "Field reference for story/shots.json in Auteur Film Studio (3-5 min films). Not a JSON-schema run — validator checks the real file.",
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "dur": 3.2,
+      "in": "fadeBlack | cut | fade | ...",
+      "location": "matches continuity ledger",
+      "summary": "one line: what we SEE (used by sheet inspection + roles)",
+      "caption": "optional on-screen line (NARRATED/tutorial mostly)",
+      "hold": false,
+      "speaker": "optional character name when cue plays here",
+      "ambience": { "kind": "room|wind|city|rain|crowd|hum", "gain": -26 },
+      "sfx": [ { "at": 0.4, "kind": "footstep|pop|chime|...", "gain": -12 } ]
+    }
+  ],
+  "$rules": [
+    "shots must cover 0..duration with no gaps (±0.5s tolerance)",
+    "dur comes from tts_report.json / word boundaries — never estimated",
+    "SPARSE 36-55 shots · NARRATED 45-75 · HYBRID 40-65 (at 240s; scale by duration)",
+    "hold:true on deliberate tableaux only (>=0.75s)",
+    "sfx counts: SPARSE 1-4/shot, NARRATED <=2/shot"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Auteur Style Study",
+  "aspect": "16:9",
+  "width": 1920,
+  "verticalWidth": 1080,
+  "fps": 24,
+  "duration": 8.0,
+  "style": "analog",
+  "voiceover": null,
+  "captions": false,
+  "storyCaptions": false,
+  "bars": "none",
+  "music": { "sections": [] },
+  "loudness": -14.0
+}
