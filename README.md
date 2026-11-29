@@ -19,6 +19,7 @@ Universal **3–5 minute** code-drawn film skill — remastered from [AsuraXP/UP
 
 - **Autonomous channel production** — `SKILL.md §6`: idea → publish-package without stopping (validators = automatic checkpoints); team contracts written per gate (brief+dispatch, script, ledger, eyes-notes, publish package, verdict). **Payoff Law** (Non-Negotiable #5): entertainment alone is a Gate 1 RED; Gate 6 verifies where the takeaway lands.
 - **Channel charter** — `channel/saiki-films.md`: SaikiFilms positioning, 5-series slate with payoffs, packaging system (title/thumb/160px), cadence + growth thesis. The team's north star.
+- **First film package** — `films/why-silence-has-a-pitch/`: a research-backed, 3-minute noir essay. Its GitHub Actions workflow synthesizes narration, mixes sound, renders in parallel on a hosted runner, decodes every frame for QA, and uploads the MP4 + production package as a 14-day artifact. Generated media is not committed; see that project’s README.
 
 - **Style DNA instead of one overused look** — **creator signature: neo-noir** (obsidian shadow, single red accent, silhouette holds), with 3 more house candidates the agent may select per genre (`style-dna.md §1b`); all rendered side-by-side in `sampler/exports/style-candidates.png`.
 - **Three voice modes** (`sparse` / `narrated` / `hybrid` / `none`) — the sparse-vs-full-narration fork is now a Gate-1 flag; one audio chain, one QA.
@@ -41,11 +42,10 @@ auteur-film-studio/
 │   ├── roles-and-pipeline.md # agency roster → gates, SOPs, checklists, failure loops
 │   └── qa-and-delivery.md    # qa.py, rubric, thumbnail, verdict, package
 ├── templates/                # brief · script-{sparse,narrated,hybrid} · continuity · qa · shots.schema
-├── tools/
-│   ├── validate_project.py   # authoritative gate validator (RED names the fix)
-│   └── inspect_sheet.py      # mechanical framing/structure flags (eyes still mandatory)
-├── kit/                      # vendored Workshop engine (render, audio, tools) + new styles
-└── sampler/                  # style study project (renders the candidates)
+├── tools/                    # validator, fast render, sheet inspection
+├── kit/                      # vendored Workshop engine + procedural audio
+├── sampler/                  # house style study
+└── films/                    # production-ready film projects (rendered on Actions)
 ```
 
 ## Install

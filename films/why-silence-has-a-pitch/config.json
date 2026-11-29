@@ -1,0 +1,25 @@
+{
+  "title": "Why Silence Has a Pitch",
+  "aspect": "16:9",
+  "width": 1920,
+  "verticalWidth": 1080,
+  "fps": 24,
+  "duration": 180,
+  "style": "noir",
+  "voiceMode": "sparse",
+  "voiceover": null,
+  "captions": false,
+  "storyCaptions": false,
+  "bars": "thin",
+  "music": {
+    "gain": -6,
+    "duck": -10,
+    "sections": [
+      { "at": 0, "mood": "curious", "gain": -8 },
+      { "at": 45, "mood": "none", "gain": 0 },
+      { "at": 89, "mood": "tense", "gain": -9 },
+      { "at": 133, "mood": "somber", "gain": -8 }
+    ]
+  },
+  "loudness": -14
+}

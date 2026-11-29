@@ -1,0 +1,17 @@
+# Generated film media and runner caches stay out of Git.
+films/**/audio/lines/*.wav
+films/**/audio/tts_report.json
+films/**/build/**
+films/**/exports/*.mp4
+films/**/exports/*.wav
+films/**/exports/*.png
+films/**/exports/*.jpg
+films/**/exports/*.jpeg
+films/**/exports/*.srt
+films/**/exports/*.vtt
+films/**/qa/*.jpg
+films/**/qa/*.png
+films/**/qa/report.json
+kit/node_modules/
+__pycache__/
+**/__pycache__/

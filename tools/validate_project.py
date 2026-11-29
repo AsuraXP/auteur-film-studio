@@ -236,7 +236,8 @@ def main():
                     "implement every shot id in shots.json")
             if re.search(r"key\(\s*info\.globalT|key\(\s*globalT", code):
                 err(4, "scene code passes global time into key()", "use shot-local t only (engine-and-rig.md §3)")
-            # Style-fork lint: hardcoded hexes bypass the style switch (style-dna §2/§4)            hexes = set(re.findall(r"['\"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['\"]", code))
+            # Style-fork lint: hardcoded hexes bypass the style switch (style-dna §2/§4)
+            hexes = set(re.findall(r"['\"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['\"]", code))
             if len(hexes) > 16:
                 err(4, f"{len(hexes)} distinct hardcoded hex colors in scenes/ — palette fork risk",
                     "pull colors from mood()/S()/COATS so the house style grades the film (engine-and-rig §7)")

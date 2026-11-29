@@ -1,0 +1,644 @@
+{
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "dur": 5.0,
+      "in": "fadeBlack",
+      "out": "cut",
+      "location": "city",
+      "summary": "Only one apartment window holds a red point over the sleeping city.",
+      "ambience": {
+        "kind": "city",
+        "gain": -32,
+        "seed": 91
+      },
+      "sfx": []
+    },
+    {
+      "id": "s02",
+      "start": 5.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "Wide interior: the listener stands by the window, looking toward the recorder on the desk.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 82
+      },
+      "sfx": []
+    },
+    {
+      "id": "s03",
+      "start": 11.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "insert",
+      "summary": "A close view isolates the recorder from a thin, moving waveform.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 43
+      },
+      "sfx": []
+    },
+    {
+      "id": "s04",
+      "start": 15.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "window",
+      "summary": "The title settles against the dark window, after the opening question.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 44
+      },
+      "sfx": []
+    },
+    {
+      "id": "s05",
+      "start": 19.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "radiator",
+      "summary": "Radiator fins repeat the bars of a broken waveform.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 45
+      },
+      "sfx": []
+    },
+    {
+      "id": "s06",
+      "start": 23.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "diagram",
+      "summary": "Three possible sources share one frame: street, radiator, ear.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 86
+      },
+      "sfx": []
+    },
+    {
+      "id": "s07",
+      "start": 29.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "Listener profile, held inside the venetian-blind slash.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 47
+      },
+      "sfx": []
+    },
+    {
+      "id": "s08",
+      "start": 33.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "floor",
+      "summary": "Cold window slashes cross the room as the listener waits in shadow.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 48
+      },
+      "sfx": []
+    },
+    {
+      "id": "s09",
+      "start": 37.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "window",
+      "summary": "One thin line crosses a field of darker waves; the red point glides along it.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 49
+      },
+      "sfx": []
+    },
+    {
+      "id": "s10",
+      "start": 41.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "city",
+      "summary": "The single red window remains as neighboring lights recede.",
+      "ambience": {
+        "kind": "city",
+        "gain": -32,
+        "seed": 50
+      },
+      "sfx": [
+        {
+          "kind": "ding",
+          "at": 1.0,
+          "dur": 1.6,
+          "pitch": 0.45,
+          "gain": -18,
+          "seed": 10
+        }
+      ],
+      "hold": true
+    },
+    {
+      "id": "s11",
+      "start": 45.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "void",
+      "summary": "Score and room tone drop; one red listening point remains.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 91
+      },
+      "sfx": []
+    },
+    {
+      "id": "s12",
+      "start": 51.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "ear",
+      "summary": "A simplified outer-ear contour receives a silver sound wave.",
+      "ambience": {
+        "kind": "room",
+        "gain": -52,
+        "seed": 112
+      },
+      "sfx": []
+    },
+    {
+      "id": "s13",
+      "start": 55.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "radiator",
+      "summary": "The radiator grille stretches into evenly spaced vibration lines.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 53
+      },
+      "sfx": []
+    },
+    {
+      "id": "s14",
+      "start": 59.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "A spiral suggests the cochlea without claiming anatomical scale.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 54
+      },
+      "sfx": []
+    },
+    {
+      "id": "s15",
+      "start": 63.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "A single pathway travels outward from the spiral.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 55
+      },
+      "sfx": []
+    },
+    {
+      "id": "s16",
+      "start": 67.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "A cold neural network receives the red point; the brain remains abstract.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 96
+      },
+      "sfx": []
+    },
+    {
+      "id": "s17",
+      "start": 73.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "waveform",
+      "summary": "A clear waveform rises out of quieter contours, like vibration becoming perception.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 57
+      },
+      "sfx": []
+    },
+    {
+      "id": "s18",
+      "start": 77.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "The point travels along an auditory pathway and becomes one perception.",
+      "ambience": {
+        "kind": "room",
+        "gain": -52,
+        "seed": 118
+      },
+      "sfx": []
+    },
+    {
+      "id": "s19",
+      "start": 81.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "A silent interior holds no visible source; the listener still listens.",
+      "ambience": {
+        "kind": "room",
+        "gain": -52,
+        "seed": 119
+      },
+      "sfx": []
+    },
+    {
+      "id": "s20",
+      "start": 85.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "The listener returns to the same position; one low motif closes the act.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 60
+      },
+      "sfx": [
+        {
+          "kind": "ding",
+          "at": 1.0,
+          "dur": 1.6,
+          "pitch": 0.45,
+          "gain": -18,
+          "seed": 20
+        }
+      ],
+      "hold": true
+    },
+    {
+      "id": "s21",
+      "start": 89.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "The outside speaker is absent; a fine red point remains inside the ear-shaped frame.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 101
+      },
+      "sfx": []
+    },
+    {
+      "id": "s22",
+      "start": 95.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "studio",
+      "summary": "A speaker cone rests motionless while a thin inner wave continues.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 62
+      },
+      "sfx": []
+    },
+    {
+      "id": "s23",
+      "start": 99.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "waveform",
+      "summary": "Different wave shapes ripple through darkness like different handwriting.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 63
+      },
+      "sfx": []
+    },
+    {
+      "id": "s24",
+      "start": 103.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "paired-listeners",
+      "summary": "Two silhouettes share a room but receive different wave patterns.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 64
+      },
+      "sfx": []
+    },
+    {
+      "id": "s25",
+      "start": 107.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "waveform",
+      "summary": "The sound may ring, buzz, hiss, or hum; the image never fixes one pitch.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 105
+      },
+      "sfx": []
+    },
+    {
+      "id": "s26",
+      "start": 113.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "window",
+      "summary": "A night window looks quiet while the distant city keeps moving.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 66
+      },
+      "sfx": []
+    },
+    {
+      "id": "s27",
+      "start": 117.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "Background lines recede; a private pattern becomes easier to see.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 67
+      },
+      "sfx": []
+    },
+    {
+      "id": "s28",
+      "start": 121.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "insert",
+      "summary": "The listener studies the recorder from the shadowed side of the room.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 68
+      },
+      "sfx": []
+    },
+    {
+      "id": "s29",
+      "start": 125.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "diagram",
+      "summary": "Neural branches remain an open theory, not a final answer.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 69
+      },
+      "sfx": []
+    },
+    {
+      "id": "s30",
+      "start": 129.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "void",
+      "summary": "A held dark frame; one softened low note, then near-silence returns.",
+      "ambience": {
+        "kind": "room",
+        "gain": -52,
+        "seed": 130
+      },
+      "sfx": [
+        {
+          "kind": "ding",
+          "at": 1.0,
+          "dur": 1.6,
+          "pitch": 0.45,
+          "gain": -18,
+          "seed": 30
+        }
+      ],
+      "hold": true
+    },
+    {
+      "id": "s31",
+      "start": 133.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "city",
+      "summary": "Two listeners share a frame; the waveforms differ between them.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 111
+      },
+      "sfx": []
+    },
+    {
+      "id": "s32",
+      "start": 139.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "window",
+      "summary": "Apartment and street align again around the same quiet outside.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 72
+      },
+      "sfx": []
+    },
+    {
+      "id": "s33",
+      "start": 143.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "A neural map brightens gently; no single path is declared universal.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 73
+      },
+      "sfx": []
+    },
+    {
+      "id": "s34",
+      "start": 147.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "hearing-system",
+      "summary": "One red point moves through the diagram, leaving uncertainty intact.",
+      "ambience": {
+        "kind": "hum",
+        "gain": -36,
+        "seed": 74
+      },
+      "sfx": []
+    },
+    {
+      "id": "s35",
+      "start": 151.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "radiator",
+      "summary": "Back at the radiator: its pipes are real, but do not explain every private sound.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 75
+      },
+      "sfx": []
+    },
+    {
+      "id": "s36",
+      "start": 155.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "A room-wide return holds the listener between window light and recorder.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 116
+      },
+      "sfx": []
+    },
+    {
+      "id": "s37",
+      "start": 161.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "insert",
+      "summary": "The red recorder lamp is a narrative pointer, not a diagnosis.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 77
+      },
+      "sfx": []
+    },
+    {
+      "id": "s38",
+      "start": 165.0,
+      "dur": 4.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "city",
+      "summary": "The city returns, still full of small mechanical sounds.",
+      "ambience": {
+        "kind": "city",
+        "gain": -32,
+        "seed": 78
+      },
+      "sfx": []
+    },
+    {
+      "id": "s39",
+      "start": 169.0,
+      "dur": 6.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "The listener stands in the same dark room as the thesis lands without a card.",
+      "ambience": {
+        "kind": "room",
+        "gain": -34,
+        "seed": 119
+      },
+      "sfx": []
+    },
+    {
+      "id": "s40",
+      "start": 175.0,
+      "dur": 5.0,
+      "in": "cut",
+      "out": "cut",
+      "location": "apartment",
+      "summary": "Final silhouette hold: the listener reaches to extinguish the recorder light.",
+      "ambience": {
+        "kind": "room",
+        "gain": -32,
+        "seed": 80
+      },
+      "sfx": [
+        {
+          "kind": "ding",
+          "at": 1.0,
+          "dur": 1.6,
+          "pitch": 0.45,
+          "gain": -18,
+          "seed": 40
+        }
+      ],
+      "hold": true
+    }
+  ]
+}

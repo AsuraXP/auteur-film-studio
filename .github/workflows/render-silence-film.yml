@@ -1,0 +1,175 @@
+name: Render — Why Silence Has a Pitch
+
+on:
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Ignore cached shot segments and render every frame from scratch"
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches:
+      - main
+      - "arena/**"
+    paths:
+      - ".github/workflows/render-silence-film.yml"
+      - "films/why-silence-has-a-pitch/**"
+      - "kit/**"
+      - "tools/fastrender.py"
+      - "tools/validate_project.py"
+      - "tools/inspect_sheet.py"
+      - "requirements-render.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silence-film-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Produce and QA the 3-minute film
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FILM_DIR: films/why-silence-has-a-pitch
+      PYTHONUNBUFFERED: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: kit/package-lock.json
+
+      - name: Restore per-shot render cache
+        uses: actions/cache@v4
+        with:
+          path: films/why-silence-has-a-pitch/build/segs
+          key: ${{ runner.os }}-silence-shot-cache-v1-${{ hashFiles('films/why-silence-has-a-pitch/config.json', 'films/why-silence-has-a-pitch/story/shots.json', 'films/why-silence-has-a-pitch/audio/cues.json', 'films/why-silence-has-a-pitch/scripts/prepare_tts.py', 'films/why-silence-has-a-pitch/scenes/**/*.js', 'kit/engine/*.js', 'kit/render.mjs', 'kit/package-lock.json', 'kit/fonts/*', 'tools/fastrender.py') }}
+          restore-keys: |
+            ${{ runner.os }}-silence-shot-cache-v1-
+
+      - name: Install FFmpeg and system font support
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -n 1
+
+      - name: Install Python production tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-render.txt
+
+      - name: Install Node renderer
+        run: |
+          npm ci --prefix kit --no-audit --no-fund
+          node -e "import('@napi-rs/canvas').then(() => console.log('Node canvas ready'))"
+
+      - name: Verify project and Gate 1
+        run: |
+          python kit/tools/verify_kit.py
+          python tools/validate_project.py "$FILM_DIR" --gate 1
+
+      - name: Synthesize narration and validate Gate 2
+        run: |
+          python kit/audio/tts.py --project "$FILM_DIR" --cues "$FILM_DIR/audio/cues.json"
+          python tools/validate_project.py "$FILM_DIR" --gate 2
+          python "$FILM_DIR/scripts/prepare_tts.py"
+
+      - name: Validate storyboard and continuity
+        run: python tools/validate_project.py "$FILM_DIR" --gate 3
+
+      - name: Mix score, ambience, voice, and foley
+        run: python kit/audio/mix.py --project "$FILM_DIR"
+
+      - name: Enforce the locked speech, wordless-shot, and duration brief
+        run: python "$FILM_DIR/scripts/validate_acceptance.py"
+
+      - name: Render contact sheet and check structure
+        run: |
+          node kit/render.mjs --project "$FILM_DIR" --backend node --sheet --out "$FILM_DIR/exports/sheet.png"
+          python tools/inspect_sheet.py "$FILM_DIR"
+          python tools/validate_project.py "$FILM_DIR" --gate 4
+
+      - name: Render a low-resolution motion check
+        run: |
+          node kit/render.mjs --project "$FILM_DIR" --backend node --preview --w 854 --from 0 --to 30 --out "$FILM_DIR/exports/preview.mp4"
+
+      - name: Export subtitles and thumbnail
+        run: |
+          python kit/tools/export_srt.py --project "$FILM_DIR" --out "$FILM_DIR/exports/final.srt" --vtt
+          python kit/tools/thumbnail.py --project "$FILM_DIR" --mode code --at 123 --hook "HEAR IT?" --subject "A lone listener in a midnight room; a single red recorder light glows beside a dark window."
+
+      - name: Render delivery master on the hosted runner
+        env:
+          FRESH_RENDER: ${{ inputs.fresh }}
+        run: |
+          if [[ "$FRESH_RENDER" == "true" ]]; then
+            python tools/fastrender.py "$FILM_DIR" --jobs 4 --fresh
+          else
+            python tools/fastrender.py "$FILM_DIR" --jobs 4
+          fi
+
+      - name: Decode every final frame and validate Gate 5
+        run: |
+          python kit/tools/qa.py --project "$FILM_DIR"
+          python tools/validate_project.py "$FILM_DIR" --gate 5
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['FILM_DIR'])
+          qa = json.loads((p / 'qa/report.json').read_text())
+          render = json.loads((p / 'build/fastrender.json').read_text())
+          acceptance = json.loads((p / 'build/acceptance.json').read_text())
+          summary = [
+              '## Why Silence Has a Pitch — render complete',
+              '',
+              f"- Runner: `{os.environ.get('RUNNER_OS', 'Linux')}` · 4 parallel shot workers",
+              f"- Frames rendered: `{render.get('total_frames')}` · cache hits: `{render.get('cache_hits')}`",
+              f"- Runtime: `{qa.get('duration_sec')}`s · decoded frames: `{qa.get('frames_decoded')}`",
+              f"- Speech: TTS `{acceptance.get('tts_speech_ratio'):.1%}` · mixed `{acceptance.get('mix_speech_ratio'):.1%}` · wordless `{acceptance.get('wordless_shots')}/{acceptance.get('shots')}` shots",
+              f"- QA status: `{qa.get('status', 'see qa/report.json')}`",
+              '- Artifact contains the MP4, subtitles, thumbnail, contact sheet, acceptance metrics, and technical QA report.',
+              '- Human visual sign-off is still required; no publishing is automated.',
+          ]
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(summary) + '\n')
+          PY
+
+      - name: Upload film package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: why-silence-has-a-pitch
+          path: |
+            films/why-silence-has-a-pitch/exports/final.mp4
+            films/why-silence-has-a-pitch/exports/final.srt
+            films/why-silence-has-a-pitch/exports/final.vtt
+            films/why-silence-has-a-pitch/exports/thumbnail.png
+            films/why-silence-has-a-pitch/exports/thumbnail.jpg
+            films/why-silence-has-a-pitch/exports/sheet.png
+            films/why-silence-has-a-pitch/exports/preview.mp4
+            films/why-silence-has-a-pitch/qa/report.json
+            films/why-silence-has-a-pitch/qa/overview.jpg
+            films/why-silence-has-a-pitch/build/fastrender.json
+            films/why-silence-has-a-pitch/build/mix_stats.json
+            films/why-silence-has-a-pitch/build/acceptance.json
+            films/why-silence-has-a-pitch/audio/tts_report.json
+            films/why-silence-has-a-pitch/story/shots.json
+            films/why-silence-has-a-pitch/production/**
+            films/why-silence-has-a-pitch/README.md
+          if-no-files-found: warn
+          retention-days: 14
