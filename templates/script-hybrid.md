@@ -17,3 +17,11 @@
 - Narration carries information; emotion lives in the silent beats and score.
 - Dialogue allowed between characters (2–3 exchanges max per minute of runtime).
 - ≥ 15% of shots have zero speech — list them explicitly in the table above.
+
+## Story Audit (Gate 2 — required; validator enforces — Grip Law, direction.md)
+- **Hook (verbatim line, lands ≤0:15):** "("
+- **Tension curve:** question → escalation → **Turn @ __%** (≤60% runtime) → payoff
+- **Second-20 question:** "("
+- **Change every ~20s:** 0–20: _what changes_ / 20–40: _…_ / 40–60: _…_ / … (want · knowledge · stake · image — never atmosphere alone)
+- **Wordless stretches:** longest speech gap ≥15s → its visual EVENT (action / reveal / transition): _
+- **Abstract → concrete:** ≤3 abstract lines rewritten as images the camera can show: _

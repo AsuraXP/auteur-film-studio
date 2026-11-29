@@ -16,6 +16,9 @@ ALSO_HOUSE: [analog, painterly, graphic]   # the agent MAY select these per film
 **Identity statement (say this out loud before designing a shot):**
 > Neo-noir minimalism: obsidian shadow, one cold moonlight key, a single red accent that the eye follows through the film. Sparse composition — most of the frame is darkness doing the storytelling. Every frame feels lit by one window in a sleeping city.
 
+### Shadow floor (legibility — measured at Gate 4, audited at Gate 6)
+Noir is dark **by law, not unreadable by accident**: (1) any frame carrying story information keeps subject↔ground separation — rim/edge light, never fill; (2) **phone-screen test** — dim screen, dark room: if the subject vanishes, lift the rim; (3) near-black or static holds ≤3s (Clarity Law) unless `hold: true` + sheet-notes justification; (4) `inspect_sheet.py` measures per-frame ink — flagged near-empty frames get *lifted or justified*, never waved through.
+
 ### Locked parameters
 | Layer | Rule |
 |---|---|

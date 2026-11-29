@@ -59,11 +59,11 @@ Rules:
 ## 3. Gate checklists (mechanical; validators confirm)
 
 **G1 Brief & Mode Lock** — duration ∈ [180,300] · genre ∈ menu · voiceMode set · style = SIGNATURE · dispatch table written · kit verified.
-**G2 Script & Voice** — script matches mode template + word budget · cues ≤ word cap · `tts_report` clean (no PACING WARN) · speech_ratio in band · research marked (doc).
+**G2 Script & Voice** — script matches mode template + word budget · **Story Audit complete (hook quoted, Turn ≤60%, Second-20 named)** · cues ≤ word cap · `tts_report` clean (no PACING WARN) · speech_ratio in band · research marked (doc). *Owner: Script Editor signs the Story Audit.*
 **G3 Storyboard & Score** — shots cover full duration (±1s) · shot count in band · audio-derived durations · continuity ledger complete · 3–5 music sections · ambience every location.
-**G4 Scenes & Sheet** — every shot registered · `t` shot-local · sets reused · no hardcoded hex · sheet inspected by eyes · framing variety check run · ≤2 text elements/shot.
+**G4 Scenes & Sheet** — every shot registered · `t` shot-local · sets reused · no hardcoded hex · sheet inspected by eyes · `inspect_report.json` run (pixel pass) · **every EMPTY/DUP flag answered by id in sheet-notes** · ≤2 text elements/shot. *Owner: Visual Storyteller + Camera Director.*
 **G5 Mix & Render** — mix stats in band · preview watched · final.mp4 exists + duration match · srt exported · thumbnail exists · metadata written.
-**G6 QA & Sign-off** — `qa.py` 0 errors/warnings · rubric ≥ 26/36 · evidence pack complete · Reality Checker verdict recorded · deliverables named.
+**G6 QA & Sign-off** — `qa.py` 0 errors/warnings · rubric ≥ 26/32 with **Total actually scored (`pending` = RED)** · inspect flags still answered · evidence pack complete · Reality Checker verdict recorded · deliverables named.
 
 ## 4. Failure loops (per SKILL.md §5)
 

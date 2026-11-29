@@ -56,6 +56,7 @@ Run gates 1→6 in order, automatically, unless `@pause` (stop after Gate 3 — 
 1. Write `production/script.md` from the genre template in `$REFS/direction.md` + `$TPL/script-<mode>.md`. Word budgets: SPARSE ≈ 90–160 words / 300s; NARRATED ≈ 600–780 words / 300s; HYBRID ≈ 350–520 words / 300s.
 2. Write `audio/cues.json` (≤ 14/22 words per cue per mode) → `python3 "$KIT/audio/tts.py" --project <dir> --cues <dir>/audio/cues.json`.
 3. Read `audio/tts_report.json`. Over the ceiling or `[PACING WARN]` → trim and re-run NOW. Silent mode: skip to `plan_timeline.py --write-shots`.
+4. **Story Audit** (Grip Law, `$REFS/direction.md §1`): write the `## Story Audit` block into `script.md` — hook line verbatim, **Turn @ ≤60%**, Second-20 question, change-every-20s rows, longest wordless gap + its visual event. The validator REDs without it — structure is not drama, the audit is.
 - **VALIDATE:** `python3 "$SKILL_DIR/tools/validate_project.py" <dir> --gate 2`
 
 ### Gate 3 — Storyboard & Score
@@ -66,7 +67,7 @@ Run gates 1→6 in order, automatically, unless `@pause` (stop after Gate 3 — 
 
 ### Gate 4 — Scenes & Contact Sheet
 1. Code `<dir>/scenes/sXX.js` in **shot-local `t` (0..info.dur)** using `layer()`, `breathe()`, `autoBlink()`, `key/ease`, `handPos()`, `V()`. Reuse `scenes/sets/*.js` for every return location. Vary framing per `$REFS/direction.md §4` (no two consecutive shots share scale+angle).
-2. Render & **visually inspect**: `node "$KIT/render.mjs" --project <dir> --sheet` → open `exports/sheet.png`, then `python3 "$SKILL_DIR/tools/inspect_sheet.py" <dir>` for the mechanical repeat-framing check. **Sheet-first speed policy:** the contact sheet (1 frame/shot, seconds) IS your first visual check — do **not** render a preview yet.
+2. Render & **visually inspect**: `node "$KIT/render.mjs" --project <dir> --sheet` → open `exports/sheet.png`, then `python3 "$SKILL_DIR/tools/inspect_sheet.py" <dir>` — structure flags **plus the pixel pass** (near-empty frames, all-pairs near-duplicates). Answer **every flagged id** in `production/sheet-notes.md` (`$TPL/sheet-notes.md`) — the validator cross-checks the ids. **Sheet-first speed policy:** the contact sheet (1 frame/shot, seconds) IS your first visual check — do **not** render a preview yet.
 - **VALIDATE:** `python3 "$SKILL_DIR/tools/validate_project.py" <dir> --gate 4` + your own eyes on the sheet (mandatory).
 
 ### Gate 5 — Mix, Render & Package
@@ -78,7 +79,7 @@ Run gates 1→6 in order, automatically, unless `@pause` (stop after Gate 3 — 
 
 ### Gate 6 — Frame-Decoded QA & Sign-Off
 1. `python3 "$KIT/tools/qa.py" --project <dir>` → inspects `qa/overview.jpg` + per-shot strips **with your eyes** — and decodes **every frame of `exports/final.mp4`** (cached segments or not, the review is total: the validator fails if `frames_decoded` ≠ duration×fps).
-2. Score the 8-category rubric + **DNA audit** in `$TPL/qa.md` (≥ 26/36, no category < 2, 0 validator errors).
+2. Score the 8-category rubric + **DNA audit** in `$TPL/qa.md` (≥ 26/32, no category < 2, **Total actually scored — `pending` fails**, 0 validator errors).
 3. Activate **Reality Checker** role: default verdict is `NEEDS WORK` — sign `APPROVED` only with evidence lines from `qa/report.json` + sheet inspection.
 - **VALIDATE:** `python3 "$SKILL_DIR/tools/validate_project.py" <dir> --gate 6 --final`
 - Deliver: `exports/final.mp4`, `exports/thumbnail.png`, `exports/*.srt`, `production/*`.
@@ -99,7 +100,7 @@ Invoked when there is no single specific idea: `@next`, `@season`, "produce the 
 
 1. **Analyze the channel, then pick the slot.** Read `channel/saiki-films.md` (slate history, ✅ rows), `templates/retro.md` outputs (repetition findings), `channel/analytics-log.md`, and previous `production/brief.md` novel elements — write `production/channel-analysis.md` (4 lines max: *what's been done · what must never repeat · the gap this episode fills · frame-test reminder*). On a blank channel the baseline is the slate + shipped example packages. **Then** take the first un-✅ episode from `§3 (Slate)` — or append a new idea that passes this analysis (series assigned, payoff stated, **novel element frame-tested** per `§2b`). An idea without a payoff — or one that breaks the house language — is never produced.
 2. **Run Gates 1→6 in order, continuously:** GREEN → advance instantly. RED → fix the named artifact, re-run, continue. Same gate RED twice → walk its checklist. **Three REDs on one gate → STOP and report** (do not burn compute improvising).
-3. **Team behavior, no skipped contracts:** each gate must write its artifacts before advancing — brief + dispatch footer (G1), approved script + clean `tts_report` (G2), complete shots + continuity + score (G3), `sheet-notes.md` from actual eyes (G4), preview decision + `fastrender.json` + srt + thumbnail + `publish-package.md` (G5), scored rubric + DNA audit + payoff evidence + verdict (G6). Roles produce their contract; Studio Producer integrates; Reality Checker signs. Skipped artifact = the validator's red, by design.
+3. **Team behavior, no skipped contracts:** each gate must write its artifacts before advancing — brief + dispatch footer (G1), approved script + clean `tts_report` (G2), complete shots + continuity + score (G3), `sheet-notes.md` from actual eyes, every `inspect_report` flag answered by id (G4), preview decision + `fastrender.json` + srt + thumbnail + `publish-package.md` (G5), scored rubric + DNA audit + payoff evidence + verdict (G6). Roles produce their contract; Studio Producer integrates; Reality Checker signs. Skipped artifact = the validator's red, by design.
 4. **Deliverable set:** `exports/final.mp4`, `final.srt`, `thumbnail.*`, `sheet.png`, `production/publish-package.md` (title, payoff-first description, chapters from shot beats, tags, thumbnail hook, upload checklist) + `production/runlog.md` (gate timings). **Uploading stays human** — the team never publishes automatically.
 5. **After APPROVED:** append ✅ + one-line results to the slate, remind about `templates/retro.md` (one DNA growth item + one process fix, monthly).
 

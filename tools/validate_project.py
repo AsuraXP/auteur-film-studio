@@ -139,13 +139,43 @@ def main():
         if not os.path.exists(script):
             err(2, "missing production/script.md", "write script from $TPL/script-<mode>.md")
         else:
-            words = len(re.findall(r"[A-Za-z0-9']+", read(script)))
+            # word budget counts the script, not the Story Audit block
+            words = len(re.findall(r"[A-Za-z0-9']+",
+                                   re.split(r"(?im)^#+\s*Story Audit", read(script))[0]))
             lo, hi = WORD_BUDGET_300[mode]
             if lo:
                 scaled_lo = int(lo * dur / 300); scaled_hi = int(hi * dur / 300)
                 if words < scaled_lo * 0.6 or words > scaled_hi * 1.4:
                     err(2, f"script has ~{words} words; mode={mode} expects ~{scaled_lo}-{scaled_hi} at {dur:.0f}s",
                         "expand/cut the script to the mode word budget (direction.md §2)")
+            # Story Audit (Grip Law): hook, turn position, second-20 question
+            sc = read(script)
+            m_aud = re.search(r"(?im)^#+\s*Story Audit", sc)
+            if not m_aud:
+                err(2, "script.md has no '## Story Audit' section",
+                    "fill the Story Audit block from $TPL/script-<mode>.md (Grip Law, direction.md)")
+            else:
+                aud = sc[m_aud.start():]
+
+                def _aud(key):
+                    m = re.search(rf"(?im)^[-*]\s*\*\*{key}[^*]*\*\*:?\s*(.+)$", aud)
+                    return m.group(1).strip() if m else None
+
+                hook = _aud("Hook")
+                if not hook or hook.startswith(("(", "_")) or len(hook) < 15:
+                    err(2, "Story Audit: Hook line missing or template text",
+                        "quote the actual opening line (it must land ≤0:15)")
+                mt = re.search(r"(?i)turn[^0-9%]{0,40}(\d{1,3})\s*%", aud)
+                if not mt:
+                    err(2, "Story Audit: no 'Turn @ __%' entry",
+                        "name the turn (what changes against expectation) and its position (direction.md Grip Law)")
+                elif int(mt.group(1)) > 60:
+                    err(2, f"Story Audit: turn at {mt.group(1)}% > 60% — a late turn means a slow middle",
+                        "place the turn ≤60% runtime, or add an earlier escalation")
+                s20 = _aud("Second-20")
+                if not s20 or s20.startswith(("(", "_")):
+                    err(2, "Story Audit: Second-20 question missing",
+                        "name the question still open at 0:20 — if there is none, the hook failed (rewrite)")
         cap = WORD_CAP[mode]
         if mode != "none":
             cues_path = os.path.join(P, "audio", "cues.json")
@@ -236,7 +266,8 @@ def main():
                     "implement every shot id in shots.json")
             if re.search(r"key\(\s*info\.globalT|key\(\s*globalT", code):
                 err(4, "scene code passes global time into key()", "use shot-local t only (engine-and-rig.md §3)")
-            # Style-fork lint: hardcoded hexes bypass the style switch (style-dna §2/§4)            hexes = set(re.findall(r"['\"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['\"]", code))
+            # Style-fork lint: hardcoded hexes bypass the style switch (style-dna §2/§4)
+            hexes = set(re.findall(r"['\"]#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})['\"]", code))
             if len(hexes) > 16:
                 err(4, f"{len(hexes)} distinct hardcoded hex colors in scenes/ — palette fork risk",
                     "pull colors from mood()/S()/COATS so the house style grades the film (engine-and-rig §7)")
@@ -260,6 +291,23 @@ def main():
         if not os.path.exists(notes):
             err(4, "missing production/sheet-notes.md (your eyes on the sheet)",
                 "open exports/sheet.png, write 3-6 bullets of what you SAW (framing, overlaps, contrast)")
+        # pixel pass report: near-empty frames + near-duplicate pairs must be answered
+        irep = load_json(os.path.join(P, "production", "inspect_report.json"), 4,
+                         "inspect_report (run inspect_sheet.py after rendering the sheet)")
+        if irep is not None:
+            if not irep.get("pixel_pass"):
+                err(4, "inspect_report has no pixel pass: " + str(irep.get("pixel_reason", "")),
+                    "pip install pillow numpy (doctor.py), then re-run inspect_sheet.py")
+            else:
+                notes_txt = read(notes) if os.path.exists(notes) else ""
+                for e in (irep.get("empty") or [])[:12]:
+                    if e.get("id") not in notes_txt:
+                        err(4, f"near-empty frame {e.get('id')} (ink {e.get('ink')}%, p95 {e.get('p95')}) not discussed in sheet-notes",
+                            "reader sees near-black here — add subject/rim/motion or justify it in sheet-notes (Clarity Law)")
+                for pr in (irep.get("pairs") or [])[:20]:
+                    if pr.get("a") not in notes_txt or pr.get("b") not in notes_txt:
+                        err(4, f"near-duplicate shots {pr.get('a')}~{pr.get('b')} (sim {pr.get('sim')}) not discussed in sheet-notes",
+                            "vary framing/prop/light between them, or name BOTH ids in sheet-notes with what CHANGES (Variation Mandate)")
 
     # ---------------- G5: mix, render, package ----------------
     if G == 5:

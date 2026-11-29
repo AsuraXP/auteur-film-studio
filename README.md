@@ -18,6 +18,7 @@ Universal **3–5 minute** code-drawn film skill — remastered from [AsuraXP/UP
 ## What changed vs the original
 
 - **Autonomous channel production** — `SKILL.md §6`: idea → publish-package without stopping (validators = automatic checkpoints); team contracts written per gate (brief+dispatch, script, ledger, eyes-notes, publish package, verdict). **Payoff Law** (Non-Negotiable #5): entertainment alone is a Gate 1 RED; Gate 6 verifies where the takeaway lands.
+- **Engagement pass (round 2, post first-film postmortem)** — **Grip Law** + mandatory `## Story Audit` (hook / Turn ≤60% / Second-20) at G2 · **Clarity Law** + per-frame darkness & all-pairs near-duplicate pixel pass in `inspect_sheet` with id-level cross-checks in sheet-notes at G4 · noir **Shadow floor** · un-scored (`pending`) rubric now fails G6. AUDIT.md round 2.
 - **Channel charter** — `channel/saiki-films.md`: SaikiFilms positioning, 5-series slate with payoffs, packaging system (title/thumb/160px), cadence + growth thesis. The team's north star.
 
 - **Style DNA instead of one overused look** — **creator signature: neo-noir** (obsidian shadow, single red accent, silhouette holds), with 3 more house candidates the agent may select per genre (`style-dna.md §1b`); all rendered side-by-side in `sampler/exports/style-candidates.png`.
